@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BabyGirl - Download App</title>
+    <style>
+        :root {
+            --bg-color: #120710;
+            --card-bg: #1e0f1c;
+            --primary-pink: #ff4d8d;
+            --dim-pink: #d93d74;
+            --glow-pink: #ff85b3;
+            --text-main: #f5e6f0;
+            --text-muted: #a68a9f;
+            --hot-pink: #ff1a75;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            background-image: radial-gradient(circle at top, #2d0f25 0%, #120710 70%);
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(255, 77, 141, 0.25);
+            border: 1px solid rgba(255, 77, 141, 0.15);
+        }
+
+        /* App Header Section */
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .app-icon {
+            width: 88px;
+            height: 88px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 4px 20px rgba(255, 77, 141, 0.5);
+            border: 2px solid var(--primary-pink);
+        }
+
+        .app-info h1 {
+            font-size: 1.7rem;
+            color: #fff;
+            text-shadow: 0 0 12px rgba(255, 77, 141, 0.5);
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .developer {
+            color: var(--glow-pink);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .meta-info {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Naughty Vibrating / Glowing Download Button */
+        .download-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, var(--hot-pink), var(--primary-pink));
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 24px;
+            box-shadow: 0 0 20px rgba(255, 26, 117, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255, 26, 117, 0.7);
+        }
+
+        /* Promo Highlight Badge */
+        .promo-badge {
+            background: rgba(255, 26, 117, 0.12);
+            border: 1px dashed var(--primary-pink);
+            padding: 14px;
+            border-radius: 14px;
+            margin-bottom: 28px;
+            text-align: center;
+            box-shadow: inset 0 0 10px rgba(255, 77, 141, 0.1);
+        }
+
+        .promo-badge p {
+            font-size: 0.95rem;
+            color: #fff;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .promo-badge span {
+            color: var(--primary-pink);
+            text-shadow: 0 0 8px rgba(255, 77, 141, 0.6);
+            display: block;
+            font-size: 1.05rem;
+            margin-top: 4px;
+        }
+
+        /* Screenshots Image Slider (9:18 Full Visible Aspect Ratio) */
+        .slider-title {
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+            color: var(--glow-pink);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .screenshot-slider {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            margin-bottom: 28px;
+            padding-bottom: 12px;
+        }
+
+        /* Custom Scrollbar Styling */
+        .screenshot-slider::-webkit-scrollbar {
+            height: 6px;
+        }
+        .screenshot-slider::-webkit-scrollbar-thumb {
+            background: var(--hot-pink);
+            border-radius: 10px;
+        }
+        .screenshot-slider::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Exact 9:18 Responsive Dimensions */
+        .screenshot-slider img {
+            width: 180px;
+            height: 360px; /* Perfect 9:18 Aspect Ratio */
+            object-fit: fill; /* Fills image entirely into the crop boundaries */
+            border-radius: 16px;
+            scroll-snap-align: start;
+            flex-shrink: 0;
+            border: 2px solid var(--primary-pink);
+            background: #120710;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Description Section */
+        .description {
+            margin-bottom: 28px;
+        }
+
+        .description h3 {
+            font-size: 1.15rem;
+            color: var(--glow-pink);
+            margin-bottom: 10px;
+        }
+
+        .description p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .features-list {
+            list-style: none;
+            padding-left: 2px;
+            margin-top: 10px;
+        }
+
+        .features-list li {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.4;
+        }
+
+        .features-list li::before {
+            content: "💋";
+            font-size: 0.9rem;
+        }
+
+        /* Rating & Review Section */
+        .reviews-section {
+            border-top: 1px solid rgba(255, 77, 141, 0.2);
+            padding-top: 24px;
+        }
+
+        .reviews-section h3 {
+            font-size: 1.15rem;
+            color: var(--glow-pink);
+            margin-bottom: 16px;
+        }
+
+        /* Interactive Rating Stars */
+        .rating-input {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .rating-input input {
+            display: none;
+        }
+
+        .rating-input label {
+            font-size: 2rem;
+            color: #3d2237;
+            cursor: pointer;
+            transition: color 0.15s, text-shadow 0.15s;
+        }
+
+        .rating-input input:checked ~ label,
+        .rating-input label:hover,
+        .rating-input label:hover ~ label {
+            color: var(--primary-pink);
+            text-shadow: 0 0 10px rgba(255, 77, 141, 0.8);
+        }
+
+        /* Naughty Input Forms */
+        .review-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .review-form input, .review-form textarea {
+            background: rgba(18, 7, 16, 0.6);
+            border: 1px solid rgba(255, 77, 141, 0.25);
+            padding: 14px;
+            border-radius: 10px;
+            color: white;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .review-form textarea {
+            resize: none;
+            height: 90px;
+        }
+
+        .review-form input:focus, .review-form textarea:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 10px rgba(255, 77, 141, 0.4);
+        }
+
+        .review-form button {
+            background: transparent;
+            border: 2px solid var(--primary-pink);
+            color: var(--primary-pink);
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .review-form button:hover {
+            background: var(--primary-pink);
+            color: #120710;
+            box-shadow: 0 0 15px rgba(255, 77, 141, 0.4);
+        }
+
+        /* Custom Users Feedback List */
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.015);
+            padding: 14px;
+            border-radius: 12px;
+            border-left: 4px solid var(--hot-pink);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .user-stars {
+            color: var(--primary-pink);
+            text-shadow: 0 0 5px rgba(255, 77, 141, 0.5);
+        }
+
+        .review-text {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- App Details Header with custom icon image local file link -->
+    <div class="app-header">
+        <img class="app-icon" src="icon.png" alt="BabyGirl App Icon">
+        <div class="app-info">
+            <h1>BabyGirl</h1>
+            <div class="developer">Romance Studio v1.3</div>
+            <div class="meta-info">Adults Only 18+ • 18 MB</div>
+        </div>
+    </div>
+
+    <!-- Direct Download Action Link targeting local folder file -->
+    <a href="BabyGirl.apk" download="BabyGirl.apk" class="download-btn">DOWNLOAD APK</a>
+
+    <!-- Special Promo Alert -->
+    <div class="promo-badge">
+        <p>🎁 Naughty Welcome Offer: <br><span>FREE Unrestricted Video Calling for 30 Days to Live Profiles!</span></p>
+    </div>
+
+    <!-- Side-Scrolling Media Gallery with 6 full visible slots -->
+    <h3 class="slider-title">Screenshots</h3>
+    <div class="screenshot-slider">
+        <img src="p1.png" alt="Screenshot 1">
+        <img src="p2.png" alt="Screenshot 2">
+        <img src="p3.png" alt="Screenshot 3">
+        <img src="p4.png" alt="Screenshot 4">
+        <img src="p5.png" alt="Screenshot 5">
+        <img src="p6.png" alt="Screenshot 6">
+    </div>
+
+    <!-- Enhanced Description Content -->
+    <div class="description">
+        <h3>About this app</h3>
+        <p>Welcome to **BabyGirl**, an exclusive, highly romantic playground built around premium connections and late-night fantasies. Match instantly with gorgeous, lovely profiles looking to share beautiful conversations, hot playful interactions, and explicit live video streaming moments.</p>
+        
+        <p>Whether you're looking for deep romantic dating, casual matching, or just want a spicy companion to talk to late at night, this platform brings matching to life completely layout-safe.</p>
+        
+        <ul class="features-list">
+            <li><strong>Exclusive Promo Bounty:</strong> Unlock full 30 days of 100% free premium video calling to any active girl on the network.</li>
+            <li><strong>Private &amp; Secret:</strong> Fully encrypted discreet secure routing so your sweet personal calls stay completely hidden.</li>
+            <li><strong>HD Streaming:</strong> High-definition video pipelines featuring seamless lag-free interactions.</li>
+        </ul>
+    </div>
+
+    <!-- Dynamic Review & Rating Sub-system -->
+    <div class="reviews-section">
+        <h3>Ratings and reviews</h3>
+        
+        <!-- Interactive Submit Area -->
+        <form class="review-form" id="reviewForm">
+            <div class="rating-input">
+                <input type="radio" id="star5" name="userRating" value="5" checked><label for="star5">★</label>
+                <input type="radio" id="star4" name="userRating" value="4"><label for="star4">★</label>
+                <input type="radio" id="star3" name="userRating" value="3"><label for="star3">★</label>
+                <input type="radio" id="star2" name="userRating" value="2"><label for="star2">★</label>
+                <input type="radio" id="star1" name="userRating" value="1"><label for="star1">★</label>
+            </div>
+            <input type="text" id="reviewerName" placeholder="Your Name" required>
+            <textarea id="reviewerText" placeholder="Write a naughty or nice review..." required></textarea>
+            <button type="submit">Submit Review</button>
+        </form>
+
+        <!-- Simulated Existing Storage Content Container -->
+        <div class="reviews-list" id="reviewsContainer">
+            <!-- Default Placeholder Feedback Items -->
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="user-name">Rahul S.</span>
+                    <span class="user-stars">★★★★★</span>
+                </div>
+                <p class="review-text">Wow, the 30 days free video call offer is incredible. Connecting with sweet Indian girls instantly. Love the UI!</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="user-name">Elena R.</span>
+                    <span class="user-stars">★★★★★</span>
+                </div>
+                <p class="review-text">The pink layout is incredibly hot and beautiful. Extremely smooth download speed and the APK installer is very light!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Logic to add reviews dynamically
+    document.getElementById('reviewForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nameInput = document.getElementById('reviewerName');
+        const textInput = document.getElementById('reviewerText');
+        const ratingValue = document.querySelector('input[name="userRating"]:checked').value;
+        
+        // Build star string layout
+        let stars = '';
+        for(let i = 0; i < 5; i++) {
+            stars += (i < ratingValue) ? '★' : '☆';
+        }
+
+        // Create elements structures
+        const reviewCard = document.createElement('div');
+        reviewCard.className = 'review-card';
+        
+        reviewCard.innerHTML = `
+            <div class="review-header">
+                <span class="user-name">${escapeHTML(nameInput.value)}</span>
+                <span class="user-stars">${stars}</span>
+            </div>
+            <p class="review-text">${escapeHTML(textInput.value)}</p>
+        `;
+
+        // Prepend new item to target list
+        const container = document.getElementById('reviewsContainer');
+        container.insertBefore(reviewCard, container.firstChild);
+
+        // Reset fields inputs cleanly
+        nameInput.value = '';
+        textInput.value = '';
+    });
+
+    // Helper basic sanitation protection
+    function escapeHTML(str) {
+        return str.replace(/[&<>'"]/g, 
+            tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+        );
+    }
+</script>
+
+</body>
+</html>
